@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Buscador de aves insectívoras</title>
+	<link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+	<nav>
+		<div class="logo">✦ AVES DE ANDALUCÍA</div>
+		<div>
+			<a th:href="@{/}">Inicio</a>
+			<a th:href="@{/buscador}" class="activo">Buscador</a>
+			<a th:href="@{/especies}">Especies</a>
+			<a th:href="@{/conservacion}">Conservación</a>
+		</div>
+	</nav>
+<header>
+	<div class="etiqueta">Explora nuestra biodiversidad</div>
+	<h1>Buscador de aves</h1>
+	<p>Descubre las aves insectívoras de Andalucía. Busca una especie y selecciona el resultado para conocer sus características, alimentación y hábitat.</p>
+</header>
+
+<main class="contenedor">
+	
+	<section class="panel-busqueda">
+		<h2>Encuentra un ave</h2>
+		<p>Introduce el nombre de una especie o alguna característica para consultar nuestra base de datos.</p>
+	<form th:action="@{/buscador}" method="get">
+		<div class="busqueda">
+			<input type="search" name="q" th:value="${q}" placeholder="Buscar por nombre, especie o hábitat..." autocomplete="off">
+		</div>
+		<button type="submit" class="boton">Buscar</button> <a th:href="@{/buscador}" class="boton">Mostrar todas</a>
+	</form>
+
+	<div class="titulo-resultados">
+		<br>
+		<h2>Resultados</h2>
+		<span class="contador" th:text="|${#lists.size(aves)} especies|">0 especies</span>
+	</div>
+
+	<div class="tabla-contenedor">
+		<table>
+			<thead>
+				<tr>
+					<th>Seleccionar</th>
+					<th>Nombre</th>
+					<th>Hábitat</th>
+				</tr>
+			</thead>
+
+			<tbody>
+				<tr th:each="ave : ${aves}" th:classappend="${seleccionada != null and seleccionada.id == ave.id} ? 'seleccionada'">
+					<td>
+						<a th:href="@{/buscador(q=${q},id=${ave.id})}" class="radio-boton">Ver</a>
+					</td>
+					<td>
+						<strong th:text="${ave.nombre}">Nombre</strong><br>
+						<span class="cientifico" th:text="${ave.cientifico}">Científico</span>
+					</td>
+					<td th:text="${ave.habitat}">Hábitat</td>
+				</tr>
+				<tr th:if="${#lists.isEmpty(aves)}">
+					<td colspan="3" class="mensaje-vacio">
+					No se han encontrado aves con esa búsqueda.
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</section>
+
+<section class="panel-detalle">
+	<div th:if="${seleccionada == null}" class="instruccion">
+		<div class="icono">🐦</div>
+		<h3>Selecciona un ave</h3>
+		<p>Elige una especie de la tabla para consultar sus características.</p>
+	</div>
+	<div th:if="${seleccionada != null}" class="detalle-contenido">
+		<div class="detalle-etiqueta">
+			Especie seleccionada
+		</div>
+		<h2 th:text="${seleccionada.nombre}">
+			Nombre
+		</h2>
+		<div class="detalle-cientifico" th:text="${seleccionada.cientifico}">
+			Científico
+		</div>
+		<p class="detalle-descripcion" th:text="${seleccionada.descripcion}">
+			Descripción
+		</p>
+		<div class="caracteristicas">
+			<div class="caracteristica">
+				<h4>Características físicas</h4>
+				<p th:text="${seleccionada.caracteristicas}"></p>
+			</div>
+			<div class="caracteristica">
+				<h4>Alimentación</h4>
+				<p th:text="${seleccionada.alimentacion}"></p>
+			</div>
+			<div class="caracteristica">
+				<h4>Hábitat</h4>
+				<p th:text="${seleccionada.habitat}"></p>
+			</div>
+		</div>
+		<span class="tag" th:text="${seleccionada.tipo}"></span>
+	</div>
+</section>
+</main>
+
+<footer>PROYECTO DE DIVULGACIÓN AMBIENTAL · ANDALUCÍA</footer>
+</body>
+</html>

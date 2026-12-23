@@ -1,0 +1,4 @@
+es\andalucia\aves\modelo\Ave.class
+es\andalucia\aves\repositorio\AveRepository.class
+es\andalucia\aves\AvesApplication.class
+es\andalucia\aves\controlador\AveController.class

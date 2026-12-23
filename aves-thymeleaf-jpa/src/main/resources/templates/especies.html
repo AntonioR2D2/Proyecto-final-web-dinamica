@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Especies de Aves Insectívoras</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --verde: #244b38;
+  --verde-claro: #779477;
+  --crema: #f4f0e5;
+  --tierra: #bd9169;
+  --oscuro: #1c3025;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--crema);
+  color: var(--oscuro);
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 22px 8%;
+  z-index: 1000;
+  background: rgba(36,75,56,.96);
+  color: white;
+  box-shadow: 0 3px 15px rgba(0,0,0,.12);
+}
+
+.logo {
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 15px;
+}
+
+nav a {
+  text-decoration: none;
+  color: white;
+  margin-left: 25px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+nav a:hover, nav a.activo {
+  color: var(--tierra);
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+}
+
+#especies {
+  min-height: 100vh;
+  padding: 130px 8% 90px;
+  position: relative;
+}
+
+.cabecera {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.etiqueta {
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 12px;
+  color: var(--verde-claro);
+  margin-bottom: 20px;
+}
+
+.cabecera h1 {
+  font-size: clamp(35px, 5vw, 55px);
+  color: var(--verde);
+  margin-bottom: 15px;
+}
+
+.cabecera p {
+  max-width: 650px;
+  margin: auto;
+  line-height: 1.7;
+  color: #657365;
+}
+
+.grid-aves {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.ave {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,.06);
+  transition: .3s;
+}
+
+.ave:hover {
+  transform: translateY(-8px);
+}
+
+.ave img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.ave-info {
+  padding: 20px;
+}
+
+.ave-info h3 {
+  color: var(--verde);
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.nombre-cientifico {
+  font-style: italic;
+  color: var(--tierra);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.ave-info p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #687368;
+}
+
+.tag {
+  display: inline-block;
+  background: #e8eee5;
+  color: var(--verde);
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: var(--verde);
+  color: #bdcbbd;
+  font-size: 11px;
+}
+
+@media(max-width:900px) {
+  .grid-aves { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width:600px) {
+  nav {
+    padding: 18px 5%;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .logo { font-size: 12px; }
+
+  nav a {
+    margin-left: 8px;
+    font-size: 11px;
+  }
+
+  #especies { padding: 125px 6% 60px; }
+
+  .grid-aves { grid-template-columns: 1fr; }
+
+  .ave img { height: 230px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">✦ AVES DE ANDALUCÍA</div>
+  <div>
+    <a th:href="@{/}">Inicio</a>
+    <a th:href="@{/buscador}">Buscador</a>
+    <a th:href="@{/especies}" class="activo">Especies</a>
+    <a th:href="@{/conservacion}">Conservación</a>
+  </div>
+</nav>
+
+<main id="especies">
+
+  <div class="cabecera">
+    <div class="etiqueta">Nuestra biodiversidad</div>
+
+    <h1>Conoce a sus protagonistas</h1>
+
+    <p>
+      Andalucía alberga una gran variedad de aves que se alimentan
+      principalmente de insectos. Estas son algunas de ellas.
+    </p>
+  </div>
+
+  <div class="grid-aves">
+
+    <article class="ave">
+      <img
+        src="https://images.unsplash.com/photo-1687446751006-0c603b36d543?w=500&auto=format&fit=crop&q=60"
+        alt="Ave en la naturaleza">
+
+      <div class="ave-info">
+        <h3>Golondrina común</h3>
+        <div class="nombre-cientifico">Hirundo rustica</div>
+        <p>
+          Experta voladora que captura moscas y pequeños insectos
+          durante sus vuelos.
+        </p>
+        <span class="tag">Aérea</span>
+      </div>
+    </article>
+
+    <article class="ave">
+      <img
+        src="https://images.unsplash.com/photo-1641746104420-5f23d48ec3e1?w=500&auto=format&fit=crop&q=60"
+        alt="Ave posada en una rama">
+
+      <div class="ave-info">
+        <h3>Petirrojo europeo</h3>
+        <div class="nombre-cientifico">Erithacus rubecula</div>
+        <p>
+          Pequeña ave de pecho anaranjado que busca insectos
+          entre la vegetación y el suelo.
+        </p>
+        <span class="tag">Bosques y jardines</span>
+      </div>
+    </article>
+
+    <article class="ave">
+      <img
+        src="https://images.unsplash.com/photo-1688398563157-012a1fc3c024?w=500&auto=format&fit=crop&q=60"
+        alt="Pájaro volando">
+
+      <div class="ave-info">
+        <h3>Vencejo común</h3>
+        <div class="nombre-cientifico">Apus apus</div>
+        <p>
+          Pasa gran parte de su vida en el aire capturando
+          pequeños insectos voladores.
+        </p>
+        <span class="tag">Aérea</span>
+      </div>
+    </article>
+
+    <article class="ave">
+      <img
+        src="https://plus.unsplash.com/premium_photo-1707563216044-5232cde1f841?w=500&auto=format&fit=crop&q=60"
+        alt="Ave silvestre">
+
+      <div class="ave-info">
+        <h3>Abejaruco europeo</h3>
+        <div class="nombre-cientifico">Merops apiaster</div>
+        <p>
+          De vivos colores, captura abejas, avispas y otros
+          insectos en pleno vuelo.
+        </p>
+        <span class="tag">Espacios abiertos</span>
+      </div>
+    </article>
+
+  </div>
+
+</main>
+
+<footer>
+  PROYECTO DE DIVULGACIÓN AMBIENTAL · ANDALUCÍA
+</footer>
+
+</body>
+</html>

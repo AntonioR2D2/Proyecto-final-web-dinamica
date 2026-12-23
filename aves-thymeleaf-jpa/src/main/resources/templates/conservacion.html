@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conservación de las Aves Insectívoras</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --verde: #244b38;
+  --verde-claro: #779477;
+  --crema: #f4f0e5;
+  --tierra: #bd9169;
+  --oscuro: #1c3025;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--verde);
+  color: white;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 22px 8%;
+  z-index: 1000;
+  background: rgba(36,75,56,.96);
+  color: white;
+  box-shadow: 0 3px 15px rgba(0,0,0,.12);
+}
+
+.logo {
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 15px;
+}
+
+nav a {
+  text-decoration: none;
+  color: white;
+  margin-left: 25px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+nav a:hover, nav a.activo {
+  color: var(--tierra);
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+#conservacion {
+  min-height: 100vh;
+  padding: 120px 8% 80px;
+  display: flex;
+  align-items: center;
+}
+
+.contenido-final {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 70px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.etiqueta {
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 12px;
+  color: #d1ad7c;
+  margin-bottom: 25px;
+}
+
+.contenido-final h1 {
+  font-size: clamp(38px, 5vw, 60px);
+  line-height: 1.1;
+  margin-bottom: 25px;
+}
+
+.contenido-final p {
+  color: #d5dfd4;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.contenido-final ul {
+  list-style: none;
+}
+
+.contenido-final li {
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,.2);
+  color: #e3e9df;
+}
+
+.contenido-final li::before {
+  content: "✦";
+  color: #d1ad7c;
+  margin-right: 12px;
+}
+
+.contenido-final img {
+  width: 100%;
+  height: 490px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.btn {
+  display: inline-block;
+  background: #d1ad7c;
+  color: var(--oscuro);
+  padding: 15px 27px;
+  border-radius: 30px;
+  text-decoration: none;
+  margin-top: 25px;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  font-size: 11px;
+  color: #bdcbbd;
+  background: #193526;
+}
+
+@media(max-width:900px) {
+  .contenido-final { gap: 30px; }
+}
+
+@media(max-width:600px) {
+  nav {
+    padding: 18px 5%;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .logo { font-size: 12px; }
+
+  nav a {
+    margin-left: 8px;
+    font-size: 11px;
+  }
+
+  #conservacion { padding: 125px 6% 60px; }
+
+  .contenido-final {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .contenido-final img { height: 250px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">✦ AVES DE ANDALUCÍA</div>
+
+  <div>
+    <a th:href="@{/}">Inicio</a>
+    <a th:href="@{/buscador}">Buscador</a>
+    <a th:href="@{/especies}">Especies</a>
+    <a th:href="@{/conservacion}" class="activo">Conservación</a>
+  </div>
+
+</nav>
+
+<main id="conservacion">
+
+  <div class="contenido-final">
+
+    <div>
+      <div class="etiqueta">
+        Un compromiso con la naturaleza
+      </div>
+
+      <h1>Protegerlas es proteger nuestro futuro.</h1>
+
+      <p>
+        Las aves insectívoras cumplen una función esencial:
+        ayudan a controlar las poblaciones de insectos y
+        contribuyen al equilibrio de los ecosistemas.
+      </p>
+
+      <p>
+        La pérdida de hábitats, el uso de pesticidas y la
+        disminución de insectos amenazan su supervivencia.
+        Su protección es responsabilidad de todos.
+      </p>
+
+      <ul>
+        <li>Evita el uso innecesario de pesticidas.</li>
+        <li>Conserva árboles, setos y espacios naturales.</li>
+        <li>Respeta los nidos y refugios de las aves.</li>
+        <li>Colabora con proyectos de conservación.</li>
+      </ul>
+
+      <a
+        href="https://seo.org/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn">
+        Descubre cómo ayudar →
+      </a>
+    </div>
+
+    <div>
+      <img
+        src="https://images.unsplash.com/photo-1592888320559-4544ed5bda71?w=1000&auto=format&fit=crop&q=85"
+        alt="Bosque natural">
+    </div>
+
+  </div>
+
+</main>
+
+<footer>
+  PROYECTO DE DIVULGACIÓN AMBIENTAL · ANDALUCÍA
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aves Insectívoras de Andalucía</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --verde: #244b38;
+  --verde-claro: #779477;
+  --crema: #f4f0e5;
+  --tierra: #bd9169;
+  --oscuro: #1c3025;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--crema);
+  color: var(--oscuro);
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 22px 8%;
+  z-index: 1000;
+  background: rgba(36,75,56,.96);
+  color: white;
+  box-shadow: 0 3px 15px rgba(0,0,0,.12);
+}
+
+.logo {
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 15px;
+}
+
+nav a {
+  text-decoration: none;
+  color: white;
+  margin-left: 25px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+nav a:hover, nav a.activo {
+  color: var(--tierra);
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+#inicio {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 100px 8% 50px;
+  position: relative;
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(15,35,25,.85), rgba(15,35,25,.15)),
+    url('https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=2000&q=85')
+    center/cover;
+}
+
+.hero-content {
+  max-width: 700px;
+  animation: aparecer 1.2s ease;
+}
+
+.etiqueta {
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 12px;
+  color: #d7c6a5;
+  margin-bottom: 25px;
+}
+
+.hero-content h1 {
+  font-size: clamp(45px, 7vw, 85px);
+  line-height: 1.05;
+  margin-bottom: 25px;
+}
+
+.hero-content p {
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 540px;
+  color: #f0eee6;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--verde);
+  color: white;
+  padding: 15px 27px;
+  border-radius: 30px;
+  text-decoration: none;
+  margin-top: 25px;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: var(--tierra);
+  transform: translateY(-3px);
+}
+
+footer {
+  position: absolute;
+  bottom: 25px;
+  left: 8%;
+  font-size: 11px;
+  color: #e0e5dc;
+}
+
+.numero {
+  position: absolute;
+  bottom: 35px;
+  right: 8%;
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:600px) {
+  nav {
+    padding: 18px 5%;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .logo { font-size: 12px; }
+
+  nav a {
+    margin-left: 8px;
+    font-size: 11px;
+  }
+
+  #inicio { padding: 120px 6% 60px; }
+
+  .hero-content h1 { font-size: 43px; }
+
+  .hero-content p { font-size: 15px; }
+
+  footer { display: none; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">✦ AVES DE ANDALUCÍA</div>
+  <div>
+    <a th:href="@{/}" class="activo">Inicio</a>
+    <a th:href="@{/buscador}">Buscador</a>
+    <a th:href="@{/especies}">Especies</a>
+    <a th:href="@{/conservacion}">Conservación</a>
+  </div>
+</nav>
+
+<section id="inicio">
+
+  <div class="hero-content">
+    <div class="etiqueta">
+      Naturaleza · Biodiversidad · Andalucía
+    </div>
+
+    <h1>Pequeñas aves,<br>grandes aliadas.</h1>
+
+    <p>
+      Descubre el fascinante mundo de las aves insectívoras
+      de Andalucía, guardianas de nuestros ecosistemas y
+      grandes aliadas en el equilibrio de la naturaleza.
+    </p>
+
+    <a href="especies.html" class="btn">
+      Descubrir las especies →
+    </a>
+  </div>
+
+  <footer>
+    PROYECTO DE DIVULGACIÓN AMBIENTAL · ANDALUCÍA
+  </footer>
+
+  <div class="numero">01 / 03</div>
+
+</section>
+
+</body>
+</html>
